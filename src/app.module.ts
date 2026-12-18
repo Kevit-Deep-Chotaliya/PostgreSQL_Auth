@@ -4,6 +4,7 @@ import { AppService } from './app.service.js';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { UsersModule } from './users/users.module.js';
 import { ConfigModule, ConfigService } from '@nestjs/config';
+import { CartModule } from './cart/cart.module.js';
 
 @Module({
   imports: [
@@ -23,7 +24,7 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
         synchronize: true,
       })
 
-    }), UsersModule],
+    }), UsersModule, CartModule],
   controllers: [AppController],
   providers: [AppService],
 })

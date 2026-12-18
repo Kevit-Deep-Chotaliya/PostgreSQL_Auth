@@ -29,6 +29,6 @@ import { RolesGuard } from '../auth/jwt-auth/roles.guard.js';
     })],
     controllers: [UsersController],
     providers: [UsersService, JwtAuthGuard, RolesGuard],
-    exports: [TypeOrmModule]
+    exports: [TypeOrmModule, JwtModule, JwtAuthGuard]
 })
 export class UsersModule { }

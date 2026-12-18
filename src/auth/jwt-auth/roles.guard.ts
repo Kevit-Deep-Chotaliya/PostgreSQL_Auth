@@ -2,7 +2,6 @@ import { CanActivate, ExecutionContext, ForbiddenException, Injectable, Unauthor
 import { Reflector } from '@nestjs/core';
 import { ROLES_KEY } from './roles.decorator.js';
 
-
 type AuthenticatedRequest = {
     user: {
         sub: number,

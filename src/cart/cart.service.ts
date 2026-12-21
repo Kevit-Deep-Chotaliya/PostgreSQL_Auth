@@ -52,6 +52,9 @@ export class CartService {
         const items = await this.cartItemRepository.find({
             where: {
                 cart: { id: cart.id }
+            },
+            order: {
+                id: 'ASC'
             }
         });
 
@@ -102,7 +105,6 @@ export class CartService {
             where: {
                 id: itemId,
                 cart: { id: cart.id }
-
             }
         })
 

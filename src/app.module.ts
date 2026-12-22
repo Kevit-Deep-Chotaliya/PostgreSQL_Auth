@@ -13,19 +13,27 @@ import { CartModule } from './cart/cart.module.js';
     }),
     TypeOrmModule.forRootAsync({
       inject: [ConfigService],
-      useFactory: (config: ConfigService) => ({
-        type: "postgres" as const,
-        host: config.get<string>('DB_HOST'),
-        port: Number(config.get<string>('DB_PORT')),
-        username: config.get<string>('DB_USERNAME'),
-        password: config.get<string>('DB_PASSWORD'),
-        database: config.get<string>('DB_DATABASE'),
-        autoLoadEntities: true,
-        synchronize: false,
-      })
+      useFactory: (config: ConfigService) => {
+        const dbHost = config.get<string>('DB_HOST');
+        const isLocal = dbHost === 'localhost' || dbHost === '127.0.0.1';
 
-    }), UsersModule, CartModule],
+        return {
+          type: 'postgres' as const,
+          host: dbHost,
+          port: Number(config.get<string>('DB_PORT')),
+          username: config.get<string>('DB_USERNAME'),
+          password: config.get<string>('DB_PASSWORD'),
+          database: config.get<string>('DB_DATABASE'),
+          autoLoadEntities: true,
+          synchronize: false,
+          ssl: isLocal ? false : { rejectUnauthorized: false },
+        };
+      },
+    }),
+    UsersModule,
+    CartModule,
+  ],
   controllers: [AppController],
   providers: [AppService],
 })
-export class AppModule { }
+export class AppModule {}

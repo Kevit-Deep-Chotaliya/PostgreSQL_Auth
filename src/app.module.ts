@@ -21,7 +21,7 @@ import { CartModule } from './cart/cart.module.js';
         password: config.get<string>('DB_PASSWORD'),
         database: config.get<string>('DB_DATABASE'),
         autoLoadEntities: true,
-        synchronize: true,
+        synchronize: false,
       })
 
     }), UsersModule, CartModule],

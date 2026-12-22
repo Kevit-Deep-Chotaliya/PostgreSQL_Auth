@@ -5,6 +5,8 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { UsersModule } from './users/users.module.js';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { CartModule } from './cart/cart.module.js';
+import { RedisService } from './redis/redis.service.js';
+import { RedisModule } from './redis/redis.module.js';
 
 @Module({
   imports: [
@@ -32,8 +34,9 @@ import { CartModule } from './cart/cart.module.js';
     }),
     UsersModule,
     CartModule,
+    RedisModule,
   ],
   controllers: [AppController],
-  providers: [AppService],
+  providers: [AppService, RedisService],
 })
 export class AppModule {}

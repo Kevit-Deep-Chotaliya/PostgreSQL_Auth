@@ -45,13 +45,10 @@ export class CartService {
         return this.cartRepository.save(cart);
     }
 
-    //get logged-in user's cart
-    async getCart(userId: number) {
-
-        const cart = await this.getOrCreateCart(userId);
+    private async getCartResponse(cartId: number) {
         const items = await this.cartItemRepository.find({
             where: {
-                cart: { id: cart.id }
+                cart: { id: cartId }
             },
             order: {
                 id: 'ASC'
@@ -59,12 +56,20 @@ export class CartService {
         });
 
         return {
-            cartId: cart.id,
+            cartId,
             items
-        }
+        };
+    }
+
+    //get logged-in user's cart
+    async getCart(userId: number) {
+        const cart = await this.getOrCreateCart(userId);
+
+        return this.getCartResponse(cart.id);
     }
 
     //add product to cart
+
     async addToCart(
         userId: number,
         addCartItemDto: AddCartItemDto
@@ -72,27 +77,22 @@ export class CartService {
         const { productId, quantity } = addCartItemDto;
 
         const cart = await this.getOrCreateCart(userId);
-        let cartItem = await this.cartItemRepository.findOne({
-            where: {
-                cart: { id: cart.id },
-                productId
-            }
-        });
 
-        if (cartItem) {
-            cartItem.quantity += quantity;
-        } else {
+        await this.cartItemRepository.query(
+            `
+        INSERT INTO cart_item ("cartId", "productId", quantity)
+        VALUES ($1, $2, $3)
 
-            cartItem = this.cartItemRepository.create({
-                cart,
-                productId,
-                quantity
-            })
-        }
+        ON CONFLICT ("cartId", "productId")
+        DO UPDATE SET
+            quantity = cart_item.quantity + EXCLUDED.quantity
+        `,
+            [cart.id, productId, quantity]
+        );
 
-        await this.cartItemRepository.save(cartItem);
-        return this.getCart(userId);
+        return this.getCartResponse(cart.id);
     }
+
 
     //update product quantity
     async updateQuantity(
@@ -115,7 +115,7 @@ export class CartService {
         cartItem.quantity = updateCartItemDto.quantity;
 
         await this.cartItemRepository.save(cartItem);
-        return this.getCart(userId);
+        return this.getCartResponse(cart.id);
     }
 
     //remove one product from cart
@@ -136,7 +136,7 @@ export class CartService {
         }
 
         await this.cartItemRepository.remove(cartItem);
-        return this.getCart(userId);
+        return this.getCartResponse(cart.id);
     }
 
     //Clear entire cart
@@ -153,3 +153,5 @@ export class CartService {
         }
     }
 }
+
+

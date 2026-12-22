@@ -5,8 +5,8 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { Cart } from './entities/cart.entity.js';
 import { CartItem } from './entities/cart-item.entity.js';
 import { User } from '../users/user.entity.js';
-import { JwtModule } from '@nestjs/jwt';
 import { UsersModule } from '../users/users.module.js';
+import { RateLimitGuard } from '../redis/rate-limit.guard.js';
 
 @Module({
   imports: [
@@ -18,6 +18,6 @@ import { UsersModule } from '../users/users.module.js';
     UsersModule
   ],
   controllers: [CartController],
-  providers: [CartService]
+  providers: [CartService, RateLimitGuard]
 })
 export class CartModule {}

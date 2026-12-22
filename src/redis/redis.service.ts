@@ -57,4 +57,26 @@ export class RedisService
     async delete(key: string): Promise<void> {
         await this.redisClient.del(key);
     }
+
+    async consumeRateLimit(
+        key: string,
+        windowSeconds: number,
+    ): Promise<number> {
+        const script = `
+        local count = redis.call('INCR', KEYS[1])
+
+        if count == 1 then
+            redis.call('EXPIRE', KEYS[1], ARGV[1])
+        end
+
+        return count
+    `;
+
+        const result = await this.redisClient.eval(script, {
+            keys: [key],
+            arguments: [String(windowSeconds)],
+        });
+
+        return Number(result);
+    }
 }

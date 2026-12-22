@@ -4,9 +4,10 @@ import { CartService } from './cart.service.js';
 import { AddCartItemDto } from './dto/add-cart-item.dto.js';
 import { UpdateCartItemDto } from './dto/update-cart-item.dto.js';
 import { type AuthenticatedRequest } from '../auth/types/authenticated-request.type.js'
+import { RateLimitGuard } from '../redis/rate-limit.guard.js';
 
 @Controller('cart')
-@UseGuards(JwtAuthGuard)
+@UseGuards(JwtAuthGuard, RateLimitGuard)
 export class CartController {
 
     constructor(

@@ -75,8 +75,11 @@ export class CartService {
             where: {
                 cart: { id: cartId },
             },
+            relations: {
+                product: true,
+            },
             order: {
-                id: 'ASC',
+                id: "ASC",
             },
         });
 
@@ -85,6 +88,7 @@ export class CartService {
             items,
         };
     }
+
 
     // Get logged-in user's cart with Redis caching
     async getCart(userId: number) {

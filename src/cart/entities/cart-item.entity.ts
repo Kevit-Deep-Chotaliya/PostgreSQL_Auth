@@ -1,23 +1,31 @@
 import { Column, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn, Unique } from "typeorm";
 import { Cart } from "./cart.entity.js";
+import { Product } from "../../products/entities/product.entity.js";
 import { type Relation } from "typeorm";
 
-@Entity('cart_item')
-@Unique(['cart', 'productId'])
+@Entity("cart_item")
+@Unique(["cart", "productId"])
 export class CartItem {
 
     @PrimaryGeneratedColumn()
     id: number;
 
     @ManyToOne(() => Cart, cart => cart.items, {
-        onDelete: 'CASCADE'
+        onDelete: "CASCADE",
     })
-    @JoinColumn({ name: 'cartId' })
-    cart: Relation<Cart>
+    @JoinColumn({ name: "cartId" })
+    cart: Relation<Cart>;
 
-    @Column({ type: 'int' })
+    @Column({ type: "int" })
     productId: number;
 
-    @Column({ type: 'int', default: 1 })
+    @ManyToOne(() => Product, {
+        eager: false,
+        onDelete: "RESTRICT",
+    })
+    @JoinColumn({ name: "productId" })
+    product: Relation<Product>;
+
+    @Column({ type: "int", default: 1 })
     quantity: number;
 }

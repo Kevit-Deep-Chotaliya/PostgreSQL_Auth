@@ -7,13 +7,15 @@ import { CartItem } from './entities/cart-item.entity.js';
 import { User } from '../users/user.entity.js';
 import { UsersModule } from '../users/users.module.js';
 import { RateLimitGuard } from '../redis/rate-limit.guard.js';
+import { Product } from '../products/entities/product.entity.js';
 
 @Module({
   imports: [
     TypeOrmModule.forFeature([
       Cart,
       CartItem,
-      User
+      User,
+      Product
     ]),
     UsersModule
   ],

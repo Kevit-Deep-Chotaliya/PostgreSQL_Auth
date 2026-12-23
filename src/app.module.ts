@@ -7,6 +7,7 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { CartModule } from './cart/cart.module.js';
 import { RedisService } from './redis/redis.service.js';
 import { RedisModule } from './redis/redis.module.js';
+import { ProductsModule } from './products/products.module.js';
 
 @Module({
   imports: [
@@ -35,8 +36,9 @@ import { RedisModule } from './redis/redis.module.js';
     UsersModule,
     CartModule,
     RedisModule,
+    ProductsModule,
   ],
   controllers: [AppController],
-  providers: [AppService, RedisService],
+  providers: [AppService],
 })
 export class AppModule {}

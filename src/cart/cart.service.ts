@@ -87,7 +87,6 @@ export class CartService {
     }
 
     // Get logged-in user's cart with Redis caching
-
     async getCart(userId: number) {
         const cacheKey = this.getCartCacheKey(userId);
 
@@ -119,7 +118,7 @@ export class CartService {
 
         // Store in Redis
         try {
-            await this.redisService.set(cacheKey, response, 300);
+            await this.redisService.set(cacheKey, response, 3000);
 
             console.log('Cart saved in Redis:', cacheKey);
         } catch (error) {
@@ -180,9 +179,7 @@ export class CartService {
         cartItem.quantity = updateCartItemDto.quantity;
 
         await this.cartItemRepository.save(cartItem);
-
         await this.invalidateCartCache(userId);
-
         return this.getCartResponse(cart.id);
     }
 

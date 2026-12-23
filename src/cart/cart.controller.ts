@@ -7,7 +7,7 @@ import { type AuthenticatedRequest } from '../auth/types/authenticated-request.t
 import { RateLimitGuard } from '../redis/rate-limit.guard.js';
 
 @Controller('cart')
-@UseGuards(JwtAuthGuard, RateLimitGuard)
+@UseGuards(JwtAuthGuard)
 export class CartController {
 
     constructor(
@@ -20,6 +20,7 @@ export class CartController {
     }
 
     @Post('items')
+    @UseGuards(RateLimitGuard)
     addToCart(
         @Req() req: AuthenticatedRequest,
         @Body() dto: AddCartItemDto
@@ -31,6 +32,7 @@ export class CartController {
     }
 
     @Patch('items/:itemId')
+    @UseGuards(RateLimitGuard)
     updateQuantity(
         @Req() req: AuthenticatedRequest,
         @Param('itemId', ParseIntPipe) itemId: number,
@@ -44,6 +46,7 @@ export class CartController {
     }
 
     @Delete('items/:itemId')
+    @UseGuards(RateLimitGuard)
     removeItem(
         @Req() req: AuthenticatedRequest,
         @Param('itemId', ParseIntPipe) itemId: number,

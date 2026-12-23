@@ -42,7 +42,7 @@ export class RedisService
     async set(
         key: string,
         value: unknown,
-        ttl = 60,
+        ttl = 300,
     ): Promise<void> {
         await this.redisClient.set(
             key,

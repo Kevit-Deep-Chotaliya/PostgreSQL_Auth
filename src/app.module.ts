@@ -8,6 +8,7 @@ import { CartModule } from './cart/cart.module.js';
 import { RedisService } from './redis/redis.service.js';
 import { RedisModule } from './redis/redis.module.js';
 import { ProductsModule } from './products/products.module.js';
+import { CategoriesModule } from './categories/categories.module.js';
 
 @Module({
   imports: [
@@ -37,6 +38,7 @@ import { ProductsModule } from './products/products.module.js';
     CartModule,
     RedisModule,
     ProductsModule,
+    CategoriesModule,
   ],
   controllers: [AppController],
   providers: [AppService],

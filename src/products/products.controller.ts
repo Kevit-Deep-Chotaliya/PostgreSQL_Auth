@@ -1,12 +1,4 @@
-import {
-    Controller,
-    Get,
-    Param,
-    ParseIntPipe,
-    Query,
-    UseGuards,
-} from '@nestjs/common';
-
+import { Controller, Get, Param, ParseIntPipe, Query, UseGuards } from '@nestjs/common';
 import { ProductsService } from './products.service.js';
 import { JwtAuthGuard } from '../auth/jwt-auth/jwt-auth.guard.js';
 
@@ -21,6 +13,7 @@ export class ProductsController {
     findAll(
         @Query('page') page = '1',
         @Query('limit') limit = '10',
+        @Query('category') category?: string,
     ) {
         const currentPage = Math.max(
             1,
@@ -35,6 +28,7 @@ export class ProductsController {
         return this.productsService.findAll(
             currentPage,
             currentLimit,
+            category,
         );
     }
 

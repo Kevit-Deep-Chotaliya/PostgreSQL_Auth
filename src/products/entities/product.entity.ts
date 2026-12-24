@@ -1,4 +1,6 @@
-import { Column, Entity, PrimaryGeneratedColumn } from "typeorm";
+import { Column, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from "typeorm";
+import { Category } from "../../categories/entities/category.entity.js";
+import { type Relation } from "typeorm";
 
 @Entity("products")
 export class Product {
@@ -29,4 +31,11 @@ export class Product {
 
     @Column({ type: 'varchar', length: 100 })
     size: string;
+
+    @ManyToOne(() => Category, (category) => category.products, {
+        nullable: true,
+        onDelete: "RESTRICT",
+    })
+    @JoinColumn({ name: "categoryId" })
+    category: Relation<Category>;
 }

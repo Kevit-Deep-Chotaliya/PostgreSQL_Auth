@@ -4,10 +4,11 @@ import { Product } from './entities/product.entity.js';
 import { UsersModule } from '../users/users.module.js';
 import { ProductsController } from './products.controller.js';
 import { ProductsService } from './products.service.js';
+import { Category } from '../categories/entities/category.entity.js';
 
 @Module({
     imports: [
-        TypeOrmModule.forFeature([ Product ]),
+        TypeOrmModule.forFeature([ Product, Category ]),
         UsersModule
     ],
     controllers: [ProductsController],

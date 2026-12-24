@@ -11,7 +11,7 @@ export class ProductsService {
         private readonly productRepository: Repository<Product>
     ) { }
 
-    async findAll(page = 1, limit = 10) {
+    async findAll( page = 1, limit = 10 ) {
         const [products, total] =
             await this.productRepository.findAndCount({
                 order: {

@@ -9,6 +9,7 @@ import { RedisService } from './redis/redis.service.js';
 import { RedisModule } from './redis/redis.module.js';
 import { ProductsModule } from './products/products.module.js';
 import { CategoriesModule } from './categories/categories.module.js';
+import { WishlistModule } from './wishlist/wishlist.module.js';
 
 @Module({
   imports: [
@@ -39,6 +40,7 @@ import { CategoriesModule } from './categories/categories.module.js';
     RedisModule,
     ProductsModule,
     CategoriesModule,
+    WishlistModule,
   ],
   controllers: [AppController],
   providers: [AppService],

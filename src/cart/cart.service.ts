@@ -79,7 +79,7 @@ export class CartService {
                 product: true,
             },
             order: {
-                id: "ASC",
+                id: 'ASC',
             },
         });
 
@@ -125,8 +125,8 @@ export class CartService {
             await this.redisService.set(cacheKey, response, 3000);
 
             console.log('Cart saved in Redis:', cacheKey);
-        } catch (error) {
-            console.error('Redis write error:', error);
+        } catch(error) {
+            console.error("Redis write error:", error);
         }
 
         return response;

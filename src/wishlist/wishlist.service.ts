@@ -114,7 +114,7 @@ export class WishlistService {
         };
 
         return {
-            message: "Product added to Wishlist"
+            message: "Product removed from wishlist"
         };
     }
 }

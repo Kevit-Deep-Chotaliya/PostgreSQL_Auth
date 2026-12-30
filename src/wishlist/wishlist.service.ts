@@ -117,4 +117,19 @@ export class WishlistService {
             message: "Product removed from wishlist"
         };
     }
+
+    //Clear entire wishlist
+    async clearWishlist( userId: number ) {
+        const result = await this.wishlistRespositoy
+            .createQueryBuilder()
+            .delete()
+            .from(WishlistItems)
+            .where('"userId" = :userId', { userId })
+            .execute();
+
+        return {
+            message: "Wishlist cleared successfully!",
+            deletedCount: result.affected ?? 0,
+        }
+    }
 }

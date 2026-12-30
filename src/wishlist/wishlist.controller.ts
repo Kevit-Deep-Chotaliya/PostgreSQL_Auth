@@ -54,4 +54,12 @@ export class WishlistController {
             productId
         )
     };
+
+    //Clear entire wishlist
+    @Delete("clear")
+    clearWishlist(
+        @Req() req: AuthenticatedRequest
+    ) {
+        return this.wishlistService.clearWishlist(req.user.sub);
+    }
 }

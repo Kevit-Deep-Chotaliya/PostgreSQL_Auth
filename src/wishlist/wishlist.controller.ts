@@ -9,7 +9,7 @@ export class WishlistController {
 
     constructor(
         private readonly wishlistService: WishlistService
-    ){}
+    ) { }
 
     //Get complete wishlist
     @Get()
@@ -43,6 +43,14 @@ export class WishlistController {
         );
     }
 
+    //Clear entire wishlist
+    @Delete("clear")
+    clearWishlist(
+        @Req() req: AuthenticatedRequest
+    ) {
+        return this.wishlistService.clearWishlist(req.user.sub);
+    }
+
     //Remove product from wishlist
     @Delete(':productId')
     removeFromWishlist(
@@ -55,11 +63,4 @@ export class WishlistController {
         )
     };
 
-    //Clear entire wishlist
-    @Delete("clear")
-    clearWishlist(
-        @Req() req: AuthenticatedRequest
-    ) {
-        return this.wishlistService.clearWishlist(req.user.sub);
-    }
 }
